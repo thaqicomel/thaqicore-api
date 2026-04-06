@@ -1,0 +1,13 @@
+services:
+  api:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app
+      - api-data:/app/data
+    environment:
+      - DB_PATH=/app/data/thaqicore_api.db
+
+volumes:
+  api-data:
